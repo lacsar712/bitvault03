@@ -26,7 +26,9 @@ type SlotBag struct {
 }
 
 func NewSlotBag() *SlotBag {
-	return &SlotBag{}
+	bag := &SlotBag{}
+	bag.counters = make(map[string]int)
+	return bag
 }
 
 func (b *SlotBag) Set(slot string, counter int) {
